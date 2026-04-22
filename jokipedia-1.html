@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jokipedia — Layanan Akademis Terpercaya</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0a0e1a;
+  --navy2: #111827;
+  --gold: #c9a84c;
+  --gold2: #f0c060;
+  --gold-light: #ffe08a;
+  --white: #f8f6f0;
+  --muted: #8a8fa8;
+  --card: #141c2e;
+  --accent: #1e3a5f;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── NOISE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: .4;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 5%;
+  backdrop-filter: blur(20px);
+  background: rgba(10,14,26,.85);
+  border-bottom: 1px solid rgba(201,168,76,.15);
+  transition: all .3s;
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+.nav-logo span { color: var(--white); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  color: var(--muted); text-decoration: none; font-size: .9rem;
+  font-weight: 500; letter-spacing: .5px; transition: color .3s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: var(--navy); font-weight: 700; font-size: .85rem;
+  padding: .6rem 1.4rem; border-radius: 50px; text-decoration: none;
+  letter-spacing: .5px; transition: transform .2s, box-shadow .2s;
+}
+.nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,.4); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 8rem 5% 5rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(30,58,95,.6) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 80% 80%, rgba(201,168,76,.12) 0%, transparent 50%),
+    radial-gradient(ellipse 30% 30% at 20% 70%, rgba(201,168,76,.08) 0%, transparent 50%);
+}
+.hero-rings {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
+}
+.ring {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(201,168,76,.08);
+  animation: pulse-ring 4s ease-in-out infinite;
+}
+.ring:nth-child(1) { width: 500px; height: 500px; animation-delay: 0s; }
+.ring:nth-child(2) { width: 700px; height: 700px; animation-delay: .8s; }
+.ring:nth-child(3) { width: 900px; height: 900px; animation-delay: 1.6s; }
+@keyframes pulse-ring {
+  0%, 100% { transform: scale(1); opacity: .3; }
+  50% { transform: scale(1.05); opacity: .7; }
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: rgba(201,168,76,.12); border: 1px solid rgba(201,168,76,.3);
+  padding: .4rem 1.2rem; border-radius: 50px;
+  font-size: .8rem; color: var(--gold); letter-spacing: 1px;
+  text-transform: uppercase; font-weight: 600; margin-bottom: 1.5rem;
+  animation: fadeUp .8s ease both;
+}
+.hero-badge::before { content: '✦'; font-size: .7rem; }
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 900; line-height: 1.05;
+  letter-spacing: -1px;
+  animation: fadeUp .8s ease .2s both;
+}
+.hero h1 em {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  max-width: 560px; margin: 1.5rem auto 0;
+  color: var(--muted); font-size: 1.1rem; line-height: 1.7;
+  animation: fadeUp .8s ease .4s both;
+}
+.hero-actions {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  justify-content: center; margin-top: 2.5rem;
+  animation: fadeUp .8s ease .6s both;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: var(--navy); font-weight: 700; font-size: 1rem;
+  padding: .9rem 2.2rem; border-radius: 50px; text-decoration: none;
+  display: flex; align-items: center; gap: .6rem;
+  transition: transform .25s, box-shadow .25s;
+  box-shadow: 0 4px 20px rgba(201,168,76,.3);
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(201,168,76,.5); }
+.btn-outline {
+  border: 1.5px solid rgba(201,168,76,.4); color: var(--gold);
+  font-weight: 600; font-size: 1rem;
+  padding: .9rem 2.2rem; border-radius: 50px; text-decoration: none;
+  display: flex; align-items: center; gap: .6rem;
+  transition: all .25s;
+}
+.btn-outline:hover { background: rgba(201,168,76,.08); border-color: var(--gold); }
+
+.hero-stats {
+  display: flex; gap: 3rem; margin-top: 4rem;
+  animation: fadeUp .8s ease .8s both;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 900;
+  color: var(--gold);
+}
+.stat-label { font-size: .8rem; color: var(--muted); letter-spacing: .5px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── SECTION BASE ── */
+section { padding: 6rem 5%; max-width: 1200px; margin: 0 auto; }
+.section-tag {
+  display: inline-block; background: rgba(201,168,76,.1);
+  border: 1px solid rgba(201,168,76,.25); color: var(--gold);
+  font-size: .75rem; letter-spacing: 2px; text-transform: uppercase;
+  font-weight: 600; padding: .3rem 1rem; border-radius: 50px;
+  margin-bottom: 1rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900; line-height: 1.2; margin-bottom: .8rem;
+}
+.section-title em {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.section-sub { color: var(--muted); max-width: 520px; font-size: 1rem; }
+
+/* ── LAYANAN ── */
+.layanan-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem; margin-top: 3rem;
+}
+.layanan-card {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 20px; padding: 2rem;
+  position: relative; overflow: hidden;
+  transition: transform .3s, border-color .3s, box-shadow .3s;
+  cursor: pointer;
+}
+.layanan-card::before {
+  content: '';
+  position: absolute; top: -60px; right: -60px;
+  width: 160px; height: 160px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,76,.15), transparent 70%);
+  transition: transform .4s;
+}
+.layanan-card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,.4); box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+.layanan-card:hover::before { transform: scale(1.5); }
+.layanan-card.featured {
+  border-color: rgba(201,168,76,.5);
+  background: linear-gradient(145deg, #141c2e, #1a2540);
+}
+.featured-badge {
+  position: absolute; top: 1rem; right: 1rem;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: var(--navy); font-size: .65rem; font-weight: 800;
+  padding: .2rem .7rem; border-radius: 50px; letter-spacing: .5px;
+}
+.layanan-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 1.2rem;
+  background: rgba(201,168,76,.1);
+}
+.layanan-name { font-weight: 700; font-size: 1.1rem; margin-bottom: .4rem; }
+.layanan-desc { color: var(--muted); font-size: .875rem; line-height: 1.6; margin-bottom: 1.5rem; }
+.layanan-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 900;
+  color: var(--gold);
+}
+.layanan-price span { font-size: 1rem; font-family: 'DM Sans', sans-serif; color: var(--muted); }
+.layanan-divider {
+  height: 1px; background: rgba(255,255,255,.06);
+  margin: 1.2rem 0;
+}
+.layanan-features { list-style: none; }
+.layanan-features li {
+  display: flex; align-items: center; gap: .6rem;
+  font-size: .85rem; color: var(--muted); padding: .3rem 0;
+}
+.layanan-features li::before { content: '✓'; color: var(--gold); font-weight: 700; }
+.card-cta {
+  display: block; margin-top: 1.5rem; text-align: center;
+  background: rgba(201,168,76,.1); border: 1px solid rgba(201,168,76,.25);
+  color: var(--gold); font-weight: 600; font-size: .875rem;
+  padding: .7rem; border-radius: 10px; text-decoration: none;
+  transition: all .25s;
+}
+.card-cta:hover { background: var(--gold); color: var(--navy); }
+
+/* ── KEUNGGULAN ── */
+.keunggulan-wrap {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center; margin-top: 3rem;
+}
+.keunggulan-list { display: flex; flex-direction: column; gap: 1.5rem; }
+.keung-item {
+  display: flex; gap: 1.2rem; align-items: flex-start;
+  padding: 1.2rem; border-radius: 16px;
+  border: 1px solid transparent;
+  transition: all .3s; cursor: default;
+}
+.keung-item:hover { background: var(--card); border-color: rgba(201,168,76,.2); }
+.keung-icon {
+  min-width: 44px; height: 44px; border-radius: 12px;
+  background: linear-gradient(135deg, rgba(201,168,76,.2), rgba(201,168,76,.05));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+}
+.keung-title { font-weight: 700; font-size: .95rem; margin-bottom: .25rem; }
+.keung-desc { color: var(--muted); font-size: .85rem; line-height: 1.6; }
+
+.keunggulan-visual {
+  position: relative; display: flex; align-items: center; justify-content: center;
+}
+.visual-card-main {
+  background: var(--card); border: 1px solid rgba(201,168,76,.25);
+  border-radius: 24px; padding: 2rem; width: 300px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.5);
+}
+.vc-header { display: flex; align-items: center; gap: .8rem; margin-bottom: 1.5rem; }
+.vc-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; font-weight: 900; color: var(--navy);
+}
+.vc-name { font-weight: 700; font-size: .95rem; }
+.vc-role { color: var(--muted); font-size: .8rem; }
+.vc-turnitin {
+  background: rgba(201,168,76,.1); border-radius: 12px; padding: 1rem;
+  margin-bottom: 1rem; text-align: center;
+}
+.vc-pct {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem; font-weight: 900; color: var(--gold);
+}
+.vc-pct-label { font-size: .75rem; color: var(--muted); }
+.vc-bar-wrap { background: rgba(255,255,255,.06); border-radius: 6px; height: 8px; margin-top: .6rem; }
+.vc-bar { height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--gold), var(--gold2)); width: 20%; }
+.vc-features { list-style: none; }
+.vc-features li {
+  display: flex; align-items: center; gap: .6rem;
+  font-size: .8rem; color: var(--muted); padding: .4rem 0;
+  border-bottom: 1px solid rgba(255,255,255,.04);
+}
+.vc-features li:last-child { border-bottom: none; }
+.vc-check { color: #4ade80; font-size: .9rem; }
+
+.float-badge {
+  position: absolute;
+  background: var(--navy2); border: 1px solid rgba(201,168,76,.3);
+  border-radius: 14px; padding: .8rem 1rem;
+  display: flex; align-items: center; gap: .6rem;
+  box-shadow: 0 12px 32px rgba(0,0,0,.4);
+}
+.float-badge.top { top: -20px; right: -20px; }
+.float-badge.bot { bottom: -20px; left: -20px; }
+.fb-icon { font-size: 1.2rem; }
+.fb-text { font-size: .78rem; }
+.fb-text strong { display: block; color: var(--white); font-size: .88rem; }
+.fb-text span { color: var(--muted); }
+
+/* ── TESTIMONI ── */
+.testi-section { background: linear-gradient(180deg, transparent, rgba(201,168,76,.03), transparent); }
+.testi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.2rem; margin-top: 3rem;
+}
+.testi-card {
+  background: var(--card); border: 1px solid rgba(255,255,255,.06);
+  border-radius: 18px; padding: 1.5rem;
+  transition: transform .3s, border-color .3s;
+}
+.testi-card:hover { transform: translateY(-4px); border-color: rgba(201,168,76,.25); }
+.testi-stars { color: var(--gold); font-size: 1rem; margin-bottom: .8rem; letter-spacing: 2px; }
+.testi-text { color: #c5c9d8; font-size: .9rem; line-height: 1.7; margin-bottom: 1.2rem; font-style: italic; }
+.testi-author { display: flex; align-items: center; gap: .8rem; }
+.testi-ava {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; font-weight: 700; color: var(--navy);
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+}
+.testi-name { font-weight: 700; font-size: .9rem; }
+.testi-uni { color: var(--muted); font-size: .78rem; }
+
+/* ── PROSES ── */
+.proses-steps {
+  display: flex; align-items: flex-start; gap: 0;
+  margin-top: 3rem; position: relative;
+  flex-wrap: wrap;
+}
+.proses-steps::before {
+  content: '';
+  position: absolute; top: 28px; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+  opacity: .25;
+}
+.step {
+  flex: 1; min-width: 200px; padding: 0 1.5rem;
+  text-align: center; position: relative;
+}
+.step-num {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--card); border: 2px solid rgba(201,168,76,.4);
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; font-weight: 900; color: var(--gold);
+  position: relative; z-index: 1; transition: all .3s;
+}
+.step:hover .step-num { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+.step-title { font-weight: 700; font-size: .95rem; margin-bottom: .4rem; }
+.step-desc { color: var(--muted); font-size: .82rem; line-height: 1.6; }
+
+/* ── CTA BANNER ── */
+.cta-banner {
+  background: linear-gradient(135deg, #1a2540, #0f1829);
+  border: 1px solid rgba(201,168,76,.25);
+  border-radius: 28px; padding: 4rem;
+  text-align: center; position: relative; overflow: hidden;
+  margin: 2rem 5% 6rem;
+  max-width: 1200px; margin-left: auto; margin-right: auto;
+}
+.cta-banner::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 50% -20%, rgba(201,168,76,.15), transparent);
+}
+.cta-banner h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900; position: relative; z-index: 1;
+}
+.cta-banner p { color: var(--muted); font-size: 1rem; margin: 1rem 0 2.5rem; position: relative; z-index: 1; }
+.cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+.btn-wa {
+  background: #25D366; color: #fff; font-weight: 700; font-size: 1rem;
+  padding: 1rem 2.5rem; border-radius: 50px; text-decoration: none;
+  display: flex; align-items: center; gap: .7rem;
+  transition: transform .25s, box-shadow .25s;
+  box-shadow: 0 4px 20px rgba(37,211,102,.3);
+}
+.btn-wa:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(37,211,102,.5); }
+.btn-wa svg { width: 22px; height: 22px; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--navy2); border-top: 1px solid rgba(255,255,255,.06);
+  padding: 3rem 5% 2rem;
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1.5rem;
+}
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 900; color: var(--gold);
+}
+.footer-logo span { color: var(--white); }
+.footer-links { display: flex; gap: 1.5rem; }
+.footer-links a { color: var(--muted); text-decoration: none; font-size: .85rem; transition: color .2s; }
+.footer-links a:hover { color: var(--gold); }
+.footer-copy { color: var(--muted); font-size: .8rem; text-align: center; margin-top: 2rem; }
+
+/* ── FLOATING WA ── */
+.wa-float {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 998;
+  width: 62px; height: 62px; border-radius: 50%;
+  background: #25D366;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 28px rgba(37,211,102,.5);
+  text-decoration: none;
+  animation: bounce-wa 2s ease-in-out infinite;
+}
+.wa-float svg { width: 32px; height: 32px; }
+@keyframes bounce-wa {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.wa-pulse {
+  position: absolute; inset: -4px; border-radius: 50%;
+  border: 2px solid rgba(37,211,102,.5);
+  animation: pulse-wa 2s ease-in-out infinite;
+}
+@keyframes pulse-wa {
+  0% { transform: scale(1); opacity: .7; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav { padding: 1rem 4%; }
+  .nav-links { display: none; }
+  .keunggulan-wrap { grid-template-columns: 1fr; }
+  .keunggulan-visual { display: none; }
+  .hero-stats { gap: 1.5rem; }
+  .proses-steps::before { display: none; }
+  .cta-banner { padding: 2.5rem 1.5rem; }
+}
+
+/* ── LINK CARDS ── */
+.link-cards {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.4rem;
+}
+.link-card {
+  background: var(--card); border: 1px solid rgba(255,255,255,.07);
+  border-radius: 20px; padding: 1.6rem;
+  transition: border-color .3s, transform .3s;
+}
+.link-card:hover { border-color: rgba(201,168,76,.35); transform: translateY(-3px); }
+.link-card.lc-general { border-color: rgba(74,222,128,.2); }
+.lc-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem; }
+.lc-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: rgba(201,168,76,.1); display: flex;
+  align-items: center; justify-content: center; font-size: 1.3rem;
+  flex-shrink: 0;
+}
+.lc-title { font-weight: 700; font-size: 1rem; }
+.lc-price { color: var(--gold); font-weight: 700; font-size: .9rem; margin-top: .2rem; }
+.lc-preview {
+  background: rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.06);
+  border-radius: 10px; padding: 1rem; font-size: .78rem;
+  color: #9ca3b8; line-height: 1.7; white-space: pre-wrap;
+  font-family: 'Courier New', monospace;
+  max-height: 160px; overflow-y: auto; margin-bottom: 1.2rem;
+}
+.lc-preview::-webkit-scrollbar { width: 4px; }
+.lc-preview::-webkit-scrollbar-thumb { background: rgba(201,168,76,.3); border-radius: 2px; }
+.lc-actions { display: flex; gap: .8rem; }
+.lc-btn-copy, .lc-btn-open {
+  flex: 1; padding: .65rem; border-radius: 10px;
+  font-size: .82rem; font-weight: 700; cursor: pointer;
+  border: none; transition: all .2s; font-family: 'DM Sans', sans-serif;
+}
+.lc-btn-copy {
+  background: rgba(201,168,76,.12); border: 1px solid rgba(201,168,76,.3);
+  color: var(--gold);
+}
+.lc-btn-copy:hover { background: rgba(201,168,76,.22); }
+.lc-btn-open {
+  background: #25D366; color: #fff;
+}
+.lc-btn-open:hover { background: #1ebe5a; transform: scale(1.02); }
+.lc-copied {
+  display: none; color: #4ade80; font-size: .8rem;
+  text-align: center; margin-top: .8rem; font-weight: 600;
+}
+.lc-copied.show { display: block; animation: fadeUp .3s ease; }
+
+/* ── SCROLL REVEAL ── */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Joki<span>pedia</span></div>
+  <ul class="nav-links">
+    <li><a href="#layanan">Layanan</a></li>
+    <li><a href="#keunggulan">Keunggulan</a></li>
+    <li><a href="#proses">Cara Kerja</a></li>
+    <li><a href="#testimoni">Testimoni</a></li>
+    <li><a href="#links">Link & Template</a></li>
+  </ul>
+  <a class="nav-cta" href="https://wa.me/6282194884927?text=Halo%20Jokipedia%2C%20saya%20ingin%20konsultasi" target="_blank">Konsultasi Gratis</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-rings">
+    <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+  </div>
+  <div class="hero-badge">Layanan Akademis Terpercaya</div>
+  <h1>Solusi <em>Cepat &amp;</em><br>Profesional untuk<br>Akademikmu</h1>
+  <p class="hero-sub">Skripsi, tesis, jurnal, dan PPT sidang dikerjakan oleh tim ahli. Turnitin &lt;20%, revisi gratis, bayar setelah puas.</p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="https://wa.me/6282194884927?text=Halo%20Jokipedia%2C%20saya%20ingin%20konsultasi" target="_blank">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat WhatsApp
+    </a>
+    <a class="btn-outline" href="#layanan">Lihat Layanan ↓</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Klien Puas</div></div>
+    <div class="stat"><div class="stat-num">&lt;20%</div><div class="stat-label">Turnitin Max</div></div>
+    <div class="stat"><div class="stat-num">1-2</div><div class="stat-label">Hari Selesai</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Bimbingan ACC</div></div>
+  </div>
+</div>
+
+<!-- LAYANAN -->
+<section id="layanan">
+  <div class="reveal">
+    <div class="section-tag">Paket Layanan</div>
+    <h2 class="section-title">Semua yang Kamu<br>Butuhkan, <em>Kami Siap</em></h2>
+    <p class="section-sub">Harga terjangkau, kualitas premium. Dikerjakan cepat oleh tim berpengalaman.</p>
+  </div>
+  <div class="layanan-grid reveal">
+    <!-- Card 1 -->
+    <div class="layanan-card">
+      <div class="layanan-icon">📄</div>
+      <div class="layanan-name">Proposal Skripsi / Tesis</div>
+      <div class="layanan-desc">BAB 1–3 lengkap dengan latar belakang, rumusan masalah, kajian teori, dan metode penelitian.</div>
+      <div class="layanan-price">Rp 300.000 <span>/paket</span></div>
+      <div class="layanan-divider"></div>
+      <ul class="layanan-features">
+        <li>Referensi jurnal internasional terbaru</li>
+        <li>Turnitin maksimal 20%</li>
+        <li>Bimbingan gratis hingga ACC</li>
+        <li>Selesai 1–2 hari kerja</li>
+      </ul>
+      <a class="card-cta" onclick="openWA('proposal')" href="javascript:void(0)">Pesan Sekarang →</a>
+    </div>
+    <!-- Card 2 FEATURED -->
+    <div class="layanan-card featured">
+      <div class="featured-badge">⭐ POPULER</div>
+      <div class="layanan-icon">🎓</div>
+      <div class="layanan-name">Hasil / Full Skripsi</div>
+      <div class="layanan-desc">Skripsi / tesis lengkap dari BAB 1–5 termasuk analisis data, pembahasan, dan kesimpulan.</div>
+      <div class="layanan-price">Rp 350.000 <span>/paket</span></div>
+      <div class="layanan-divider"></div>
+      <ul class="layanan-features">
+        <li>Full skripsi BAB 1–5</li>
+        <li>Analisis data + pembahasan</li>
+        <li>Revisi gratis 3x</li>
+        <li>Bayar setelah hasil disetujui</li>
+      </ul>
+      <a class="card-cta" onclick="openWA('skripsi')" href="javascript:void(0)">Pesan Sekarang →</a>
+    </div>
+    <!-- Card 3 -->
+    <div class="layanan-card">
+      <div class="layanan-icon">📊</div>
+      <div class="layanan-name">Joki PPT Sidang</div>
+      <div class="layanan-desc">Desain presentasi sidang profesional, modern, dan disesuaikan penuh dengan tema skripsi/tesismu.</div>
+      <div class="layanan-price">Rp 50.000 <span>/desain</span></div>
+      <div class="layanan-divider"></div>
+      <ul class="layanan-features">
+        <li>Template elegan & unik</li>
+        <li>Animasi profesional</li>
+        <li>Revisi & konsultasi inklusif</li>
+        <li>Fast respon 24 jam</li>
+      </ul>
+      <a class="card-cta" onclick="openWA('ppt')" href="javascript:void(0)">Pesan Sekarang →</a>
+    </div>
+    <!-- Card 4 -->
+    <div class="layanan-card">
+      <div class="layanan-icon">📚</div>
+      <div class="layanan-name">Joki Jurnal</div>
+      <div class="layanan-desc">Penulisan artikel jurnal ilmiah nasional & internasional siap publish, sesuai format jurnal tujuan.</div>
+      <div class="layanan-price">Rp 150.000 <span>/artikel</span></div>
+      <div class="layanan-divider"></div>
+      <ul class="layanan-features">
+        <li>Format jurnal nasional/internasional</li>
+        <li>Referensi terkini & valid</li>
+        <li>Siap submit & publish</li>
+        <li>3x revisi gratis</li>
+      </ul>
+      <a class="card-cta" onclick="openWA('jurnal')" href="javascript:void(0)">Pesan Sekarang →</a>
+    </div>
+    <!-- Card 5 -->
+    <div class="layanan-card">
+      <div class="layanan-icon">📝</div>
+      <div class="layanan-name">Joki Per BAB</div>
+      <div class="layanan-desc">Order per bab sesuai kebutuhanmu. Fleksibel tanpa harus ambil paket penuh — cocok untuk yang butuh bantuan BAB tertentu saja.</div>
+      <div class="layanan-price">Rp 150.000 <span>/bab</span></div>
+      <div style="background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);border-radius:10px;padding:.6rem 1rem;margin:.8rem 0;font-size:.8rem;">
+        ⚠️ <strong style="color:var(--gold);">BAB 4</strong> <span style="color:var(--muted);">= Rp 200.000</span> &nbsp;|&nbsp; <strong style="color:var(--gold);">Revisi</strong> <span style="color:var(--muted);">mulai Rp 50.000</span>
+      </div>
+      <div class="layanan-divider"></div>
+      <ul class="layanan-features">
+        <li>Bisa order 1 BAB saja</li>
+        <li>BAB 1, 2, 3, 5 — Rp 150.000/bab</li>
+        <li>BAB 4 (hasil & pembahasan) — Rp 200.000</li>
+        <li>Revisi mulai Rp 50.000</li>
+      </ul>
+      <a class="card-cta" onclick="openWA('perbab')" href="javascript:void(0)">Pesan Sekarang →</a>
+    </div>
+  </div>
+</section>
+
+<!-- KEUNGGULAN -->
+<section id="keunggulan" style="max-width:1200px;margin:0 auto;padding:6rem 5%;">
+  <div class="keunggulan-wrap">
+    <div class="reveal">
+      <div class="section-tag">Mengapa Kami</div>
+      <h2 class="section-title">Dipercaya Ratusan<br><em>Mahasiswa</em> Indonesia</h2>
+      <p class="section-sub">Kami bukan sekadar layanan biasa — kami mitra akademis yang berkomitmen penuh untuk kesuksesanmu.</p>
+      <div class="keunggulan-list" style="margin-top:2rem;">
+        <div class="keung-item">
+          <div class="keung-icon">⚡</div>
+          <div>
+            <div class="keung-title">Cepat & Tepat Waktu</div>
+            <div class="keung-desc">Pengerjaan 1–2 hari kerja. Kami menghargai deadlinemu seperti deadline kami sendiri.</div>
+          </div>
+        </div>
+        <div class="keung-item">
+          <div class="keung-icon">🛡️</div>
+          <div>
+            <div class="keung-title">Turnitin Dijamin &lt;20%</div>
+            <div class="keung-desc">Setiap karya ditulis orisinal dengan referensi valid. Tidak copy-paste, tidak plagiat.</div>
+          </div>
+        </div>
+        <div class="keung-item">
+          <div class="keung-icon">💬</div>
+          <div>
+            <div class="keung-title">Konsultasi Gratis Selamanya</div>
+            <div class="keung-desc">Bimbingan gratis hingga ACC dosen pembimbing. Kami tidak meninggalkanmu sendirian.</div>
+          </div>
+        </div>
+        <div class="keung-item">
+          <div class="keung-icon">💰</div>
+          <div>
+            <div class="keung-title">Bayar Setelah Puas</div>
+            <div class="keung-desc">Tidak perlu DP besar. Bayar di akhir setelah kamu puas dengan hasilnya.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="keunggulan-visual reveal">
+      <div class="visual-card-main">
+        <div class="vc-header">
+          <div class="vc-avatar">J</div>
+          <div>
+            <div class="vc-name">Jokipedia Team</div>
+            <div class="vc-role">Layanan Akademis Pro</div>
+          </div>
+        </div>
+        <div class="vc-turnitin">
+          <div class="vc-pct">18%</div>
+          <div class="vc-pct-label">Skor Turnitin Terakhir</div>
+          <div class="vc-bar-wrap"><div class="vc-bar"></div></div>
+        </div>
+        <ul class="vc-features">
+          <li><span class="vc-check">✓</span> BAB 1–5 selesai</li>
+          <li><span class="vc-check">✓</span> Referensi 40+ jurnal</li>
+          <li><span class="vc-check">✓</span> Format sesuai panduan kampus</li>
+          <li><span class="vc-check">✓</span> Revisi 3x gratis</li>
+          <li><span class="vc-check">✓</span> ACC dosen pembimbing</li>
+        </ul>
+      </div>
+      <div class="float-badge top">
+        <div class="fb-icon">⚡</div>
+        <div class="fb-text"><strong>1-2 Hari</strong><span>Waktu pengerjaan</span></div>
+      </div>
+      <div class="float-badge bot">
+        <div class="fb-icon">🔒</div>
+        <div class="fb-text"><strong>Bayar di Akhir</strong><span>100% aman</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROSES -->
+<section id="proses" style="max-width:1200px;margin:0 auto;padding:6rem 5%;text-align:center;">
+  <div class="reveal">
+    <div class="section-tag">Cara Kerja</div>
+    <h2 class="section-title">Mudah, Cepat,<br><em>4 Langkah</em> Saja</h2>
+  </div>
+  <div class="proses-steps reveal">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-title">Konsultasi</div>
+      <div class="step-desc">Chat kami via WhatsApp, ceritakan kebutuhanmu. Konsultasi gratis, tanpa biaya apapun.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-title">Kirim Materi</div>
+      <div class="step-desc">Kirimkan topik, panduan kampus, atau referensi yang kamu miliki ke tim kami.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-title">Proses Pengerjaan</div>
+      <div class="step-desc">Tim kami mulai mengerjakan dengan standar akademik tinggi dan update progres rutin.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-title">Terima & Bayar</div>
+      <div class="step-desc">Terima hasilnya, cek kepuasanmu. Baru bayar setelah kamu puas. Sesederhana itu.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<section id="testimoni" class="testi-section" style="max-width:1200px;margin:0 auto;padding:6rem 5%;">
+  <div class="reveal" style="text-align:center;">
+    <div class="section-tag">Testimoni</div>
+    <h2 class="section-title">Kata Mereka yang<br><em>Sudah Pakai</em> Jokipedia</h2>
+  </div>
+  <div class="testi-grid reveal">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Skripsi selesai 2 hari, turnitin cuma 15%, dosen langsung ACC! Harga sangat worth it. Recommended banget!"</div>
+      <div class="testi-author">
+        <div class="testi-ava">A</div>
+        <div><div class="testi-name">Anisa R.</div><div class="testi-uni">Universitas Negeri Jakarta</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"PPT sidang yang dibuat keren banget! Teman-teman semua tanya beli dimana. Tim fast respon, revisi langsung dikerjain."</div>
+      <div class="testi-author">
+        <div class="testi-ava">R</div>
+        <div><div class="testi-name">Rizky P.</div><div class="testi-uni">Universitas Gadjah Mada</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Jurnal saya langsung diterima editor tanpa revisi besar. Referensinya lengkap dan up-to-date. Sangat profesional!"</div>
+      <div class="testi-author">
+        <div class="testi-ava">D</div>
+        <div><div class="testi-name">Dina K.</div><div class="testi-uni">Universitas Brawijaya</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Bayar di akhir bikin tenang, ga takut kena scam. Proposal selesai sesuai format kampus, dosen pembimbing langsung setuju!"</div>
+      <div class="testi-author">
+        <div class="testi-ava">F</div>
+        <div><div class="testi-name">Fajar M.</div><div class="testi-uni">UIN Sunan Kalijaga</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Udah order 3 kali, selalu memuaskan. Jokipedia emang beda dari yang lain. Beneran bisa diandalkan untuk deadline mepet!"</div>
+      <div class="testi-author">
+        <div class="testi-ava">S</div>
+        <div><div class="testi-name">Sari W.</div><div class="testi-uni">Universitas Diponegoro</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Tesis S2 saya selesai lengkap dengan analisis SPSS. Bimbingan terus sampai sidang lulus. Luar biasa tim Jokipedia!"</div>
+      <div class="testi-author">
+        <div class="testi-ava">H</div>
+        <div><div class="testi-name">Hendra S.</div><div class="testi-uni">Universitas Airlangga</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner reveal" style="margin:0 5% 6rem;max-width:none;">
+  <h2>Siap Selesaikan<br>Akademikmu Sekarang?</h2>
+  <p>Hubungi kami via WhatsApp dan dapatkan konsultasi gratis. Respon cepat, hasil terjamin.</p>
+  <div class="cta-actions">
+    <a class="btn-wa" href="https://wa.me/6282194884927?text=Halo%20Jokipedia%2C%20saya%20ingin%20konsultasi%20gratis" target="_blank">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      082-194-884-927
+    </a>
+    <a class="btn-outline" href="https://wa.me/6282194884927?text=Halo%2C%20saya%20mau%20tanya%20harga%20dulu" target="_blank">Tanya Harga Dulu</a>
+  </div>
+</div>
+
+<!-- LINK & TEMPLATE SECTION -->
+<section id="links" style="max-width:1200px;margin:0 auto;padding:6rem 5% 3rem;">
+  <div class="reveal" style="text-align:center;">
+    <div class="section-tag">Link & Template</div>
+    <h2 class="section-title">Salin Link <em>Langsung</em><br>Sebarkan ke Calon Klien</h2>
+    <p class="section-sub" style="margin:0 auto 3rem;">Klik tombol salin di bawah, tempel ke story/chat/bio. Otomatis masuk ke WA dengan pesan sudah terisi.</p>
+  </div>
+  <div class="link-cards reveal">
+
+    <!-- Link 1: Proposal -->
+    <div class="link-card">
+      <div class="lc-head">
+        <div class="lc-icon">📄</div>
+        <div>
+          <div class="lc-title">Proposal Skripsi / Tesis</div>
+          <div class="lc-price">Rp 300.000</div>
+        </div>
+      </div>
+      <div class="lc-preview" id="prev-proposal">
+Halo Jokipedia! 👋
+
+Saya ingin order *PROPOSAL SKRIPSI/TESIS* 📄
+
+📌 Detail Kebutuhan:
+• Judul/Topik: [isi di sini]
+• Jurusan/Prodi: [isi di sini]
+• Universitas: [isi di sini]
+• Deadline: [isi di sini]
+
+Paket: Proposal BAB 1–3 — Rp 300.000
+✅ Mohon info lebih lanjut, terima kasih!
+      </div>
+      <div class="lc-actions">
+        <button class="lc-btn-copy" onclick="copyLink('proposal')">📋 Salin Link WA</button>
+        <button class="lc-btn-open" onclick="openWA('proposal')">💬 Buka WA</button>
+      </div>
+      <div class="lc-copied" id="copied-proposal">✅ Link berhasil disalin!</div>
+    </div>
+
+    <!-- Link 2: Full Skripsi -->
+    <div class="link-card">
+      <div class="lc-head">
+        <div class="lc-icon">🎓</div>
+        <div>
+          <div class="lc-title">Hasil / Full Skripsi</div>
+          <div class="lc-price">Rp 350.000</div>
+        </div>
+      </div>
+      <div class="lc-preview" id="prev-skripsi">
+Halo Jokipedia! 👋
+
+Saya ingin order *HASIL / FULL SKRIPSI* 🎓
+
+📌 Detail Kebutuhan:
+• Judul/Topik: [isi di sini]
+• Jurusan/Prodi: [isi di sini]
+• Universitas: [isi di sini]
+• BAB yang dibutuhkan: [BAB 4–5 / BAB 1–5]
+• Ada data primer?: [Ya/Tidak]
+• Deadline: [isi di sini]
+
+Paket: Full Skripsi BAB 1–5 — Rp 350.000
+✅ Mohon info lebih lanjut, terima kasih!
+      </div>
+      <div class="lc-actions">
+        <button class="lc-btn-copy" onclick="copyLink('skripsi')">📋 Salin Link WA</button>
+        <button class="lc-btn-open" onclick="openWA('skripsi')">💬 Buka WA</button>
+      </div>
+      <div class="lc-copied" id="copied-skripsi">✅ Link berhasil disalin!</div>
+    </div>
+
+    <!-- Link 3: PPT -->
+    <div class="link-card">
+      <div class="lc-head">
+        <div class="lc-icon">📊</div>
+        <div>
+          <div class="lc-title">Joki PPT Sidang</div>
+          <div class="lc-price">Rp 50.000</div>
+        </div>
+      </div>
+      <div class="lc-preview" id="prev-ppt">
+Halo Jokipedia! 👋
+
+Saya ingin order *JOKI PPT SIDANG* 📊
+
+📌 Detail Kebutuhan:
+• Judul Skripsi/Tesis: [isi di sini]
+• Jurusan/Prodi: [isi di sini]
+• Jumlah slide: [estimasi]
+• Warna/tema: [bebas / sesuai kampus]
+• Deadline: [isi di sini]
+
+Paket: PPT Sidang Profesional — Rp 50.000
+✅ Mohon info lebih lanjut, terima kasih!
+      </div>
+      <div class="lc-actions">
+        <button class="lc-btn-copy" onclick="copyLink('ppt')">📋 Salin Link WA</button>
+        <button class="lc-btn-open" onclick="openWA('ppt')">💬 Buka WA</button>
+      </div>
+      <div class="lc-copied" id="copied-ppt">✅ Link berhasil disalin!</div>
+    </div>
+
+    <!-- Link 4: Jurnal -->
+    <div class="link-card">
+      <div class="lc-head">
+        <div class="lc-icon">📚</div>
+        <div>
+          <div class="lc-title">Joki Jurnal</div>
+          <div class="lc-price">Rp 150.000</div>
+        </div>
+      </div>
+      <div class="lc-preview" id="prev-jurnal">
+Halo Jokipedia! 👋
+
+Saya ingin order *JOKI JURNAL* 📚
+
+📌 Detail Kebutuhan:
+• Topik/Judul: [isi di sini]
+• Jurnal tujuan: [nama jurnal / bebas]
+• Jenis: [Nasional / Internasional]
+• Jumlah halaman: [estimasi]
+• Deadline submit: [isi di sini]
+
+Paket: Joki Jurnal Siap Publish — Rp 150.000
+✅ Mohon info lebih lanjut, terima kasih!
+      </div>
+      <div class="lc-actions">
+        <button class="lc-btn-copy" onclick="copyLink('jurnal')">📋 Salin Link WA</button>
+        <button class="lc-btn-open" onclick="openWA('jurnal')">💬 Buka WA</button>
+      </div>
+      <div class="lc-copied" id="copied-jurnal">✅ Link berhasil disalin!</div>
+    </div>
+
+    <!-- Link 5: Per BAB -->
+    <div class="link-card">
+      <div class="lc-head">
+        <div class="lc-icon">📝</div>
+        <div>
+          <div class="lc-title">Joki Per BAB</div>
+          <div class="lc-price">Rp 150.000/bab · BAB 4 = Rp 200.000 · Revisi mulai Rp 50.000</div>
+        </div>
+      </div>
+      <div class="lc-preview" id="prev-perbab">
+Halo Jokipedia! 👋
+
+Saya ingin order *JOKI PER BAB* 📝
+
+📌 Detail Kebutuhan:
+• Judul/Topik: [isi di sini]
+• Jurusan/Prodi: [isi di sini]
+• Universitas: [isi di sini]
+• BAB yang dibutuhkan: [BAB 1 / 2 / 3 / 4 / 5]
+• Deadline: [isi di sini]
+
+💰 Harga:
+• BAB 1, 2, 3, 5 — Rp 150.000/bab
+• BAB 4 (Hasil & Pembahasan) — Rp 200.000
+• Revisi — mulai Rp 50.000
+
+✅ Mohon info lebih lanjut, terima kasih!
+      </div>
+      <div class="lc-actions">
+        <button class="lc-btn-copy" onclick="copyLink('perbab')">📋 Salin Link WA</button>
+        <button class="lc-btn-open" onclick="openWA('perbab')">💬 Buka WA</button>
+      </div>
+      <div class="lc-copied" id="copied-perbab">✅ Link berhasil disalin!</div>
+    </div>
+
+    <!-- Link 6: Konsultasi Umum -->
+    <div class="link-card lc-general">
+      <div class="lc-head">
+        <div class="lc-icon">💬</div>
+        <div>
+          <div class="lc-title">Konsultasi & Tanya Harga</div>
+          <div class="lc-price" style="color:#4ade80;">GRATIS</div>
+        </div>
+      </div>
+      <div class="lc-preview" id="prev-konsul">
+Halo Jokipedia! 👋
+
+Saya ingin *konsultasi* dulu sebelum order.
+
+📌 Saya butuh bantuan untuk:
+[ ] Proposal Skripsi/Tesis
+[ ] Full Skripsi/Tesis
+[ ] Joki Per BAB
+[ ] PPT Sidang
+[ ] Jurnal
+
+Boleh minta info harga & estimasi waktu?
+Terima kasih! 🙏
+      </div>
+      <div class="lc-actions">
+        <button class="lc-btn-copy" onclick="copyLink('konsul')">📋 Salin Link WA</button>
+        <button class="lc-btn-open" onclick="openWA('konsul')">💬 Buka WA</button>
+      </div>
+      <div class="lc-copied" id="copied-konsul">✅ Link berhasil disalin!</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">Joki<span>pedia</span></div>
+      <div style="color:var(--muted);font-size:.82rem;margin-top:.4rem;">@Jokipedia · Layanan Akademis Terpercaya</div>
+    </div>
+    <div class="footer-links">
+      <a href="#layanan">Layanan</a>
+      <a href="#keunggulan">Keunggulan</a>
+      <a href="#proses">Cara Kerja</a>
+      <a href="https://wa.me/6282194884927" target="_blank">WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer-copy" style="max-width:1200px;margin:2rem auto 0;border-top:1px solid rgba(255,255,255,.05);padding-top:1.5rem;">
+    © 2025 Jokipedia. Semua hak dilindungi. Fast · Profesional · Terjamin.
+  </div>
+</footer>
+
+<!-- FLOATING WA BUTTON -->
+<a class="wa-float" href="https://wa.me/6282194884927?text=Halo%20Jokipedia%2C%20saya%20ingin%20konsultasi" target="_blank" title="Chat WhatsApp">
+  <div class="wa-pulse"></div>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+// ── WA TEMPLATES ──
+const WA_NUM = '6282194884927';
+
+const templates = {
+  proposal: `Halo Jokipedia! 👋
+
+Saya ingin order *PROPOSAL SKRIPSI/TESIS* 📄
+
+📌 Detail Kebutuhan:
+• Judul/Topik: [isi di sini]
+• Jurusan/Prodi: [isi di sini]
+• Universitas: [isi di sini]
+• Deadline: [isi di sini]
+
+Paket: Proposal BAB 1–3 — Rp 300.000
+✅ Mohon info lebih lanjut, terima kasih!`,
+
+  skripsi: `Halo Jokipedia! 👋
+
+Saya ingin order *HASIL / FULL SKRIPSI* 🎓
+
+📌 Detail Kebutuhan:
+• Judul/Topik: [isi di sini]
+• Jurusan/Prodi: [isi di sini]
+• Universitas: [isi di sini]
+• BAB yang dibutuhkan: [BAB 4–5 / BAB 1–5]
+• Ada data primer?: [Ya/Tidak]
+• Deadline: [isi di sini]
+
+Paket: Full Skripsi BAB 1–5 — Rp 350.000
+✅ Mohon info lebih lanjut, terima kasih!`,
+
+  ppt: `Halo Jokipedia! 👋
+
+Saya ingin order *JOKI PPT SIDANG* 📊
+
+📌 Detail Kebutuhan:
+• Judul Skripsi/Tesis: [isi di sini]
+• Jurusan/Prodi: [isi di sini]
+• Jumlah slide: [estimasi]
+• Warna/tema: [bebas / sesuai kampus]
+• Deadline: [isi di sini]
+
+Paket: PPT Sidang Profesional — Rp 50.000
+✅ Mohon info lebih lanjut, terima kasih!`,
+
+  jurnal: `Halo Jokipedia! 👋
+
+Saya ingin order *JOKI JURNAL* 📚
+
+📌 Detail Kebutuhan:
+• Topik/Judul: [isi di sini]
+• Jurnal tujuan: [nama jurnal / bebas]
+• Jenis: [Nasional / Internasional]
+• Jumlah halaman: [estimasi]
+• Deadline submit: [isi di sini]
+
+Paket: Joki Jurnal Siap Publish — Rp 150.000
+✅ Mohon info lebih lanjut, terima kasih!`,
+
+  perbab: `Halo Jokipedia! 👋
+
+Saya ingin order *JOKI PER BAB* 📝
+
+📌 Detail Kebutuhan:
+• Judul/Topik: [isi di sini]
+• Jurusan/Prodi: [isi di sini]
+• Universitas: [isi di sini]
+• BAB yang dibutuhkan: [BAB 1 / 2 / 3 / 4 / 5]
+• Deadline: [isi di sini]
+
+💰 Harga:
+• BAB 1, 2, 3, 5 — Rp 150.000/bab
+• BAB 4 (Hasil & Pembahasan) — Rp 200.000
+• Revisi — mulai Rp 50.000
+
+✅ Mohon info lebih lanjut, terima kasih!`,
+
+  konsul: `Halo Jokipedia! 👋
+
+Saya ingin *konsultasi* dulu sebelum order.
+
+📌 Saya butuh bantuan untuk:
+[ ] Proposal Skripsi/Tesis
+[ ] Full Skripsi/Tesis
+[ ] Joki Per BAB
+[ ] PPT Sidang
+[ ] Jurnal
+
+Boleh minta info harga & estimasi waktu?
+Terima kasih! 🙏`
+};
+
+function buildWALink(key) {
+  return `https://wa.me/${WA_NUM}?text=${encodeURIComponent(templates[key])}`;
+}
+
+function openWA(key) {
+  window.open(buildWALink(key), '_blank');
+}
+
+function copyLink(key) {
+  const link = buildWALink(key);
+  navigator.clipboard.writeText(link).then(() => {
+    const el = document.getElementById('copied-' + key);
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 2500);
+  }).catch(() => {
+    // Fallback
+    const ta = document.createElement('textarea');
+    ta.value = link;
+    document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy');
+    document.body.removeChild(ta);
+    const el = document.getElementById('copied-' + key);
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 2500);
+  });
+}
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  nav.style.padding = window.scrollY > 60 ? '0.8rem 5%' : '1.2rem 5%';
+});
+</script>
+</body>
+</html>
